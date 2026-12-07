@@ -201,7 +201,7 @@ footer { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line);
       <p class="personal">Outside of research, I am a fan of Pokémon and the band Oasis.</p>
     </section>
 
-    <footer><span>© 2026 Minhyuk Hwang</span><span>Last updated November 2026</span></footer>
+    <footer><span>© 2026 Minhyuk Hwang</span><span>Last updated December 2026</span></footer>
   </main>
 </div>
 
@@ -216,7 +216,11 @@ footer { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line);
     if (!v) return;
     function play() { v.play().then(function () { pub.classList.add('playing'); }).catch(function () {}); }
     function stop() { pub.classList.remove('playing'); v.pause(); try { v.currentTime = 0; } catch (e) {} }
-    if (canHover) { pub.addEventListener('mouseenter', play); pub.addEventListener('mouseleave', stop); }
+    function warm() { if (v.paused && v.readyState < 2) { v.preload = 'auto'; v.load(); } }
+    if (canHover) {
+      pub.addEventListener('mouseenter', play); pub.addEventListener('mouseleave', stop);
+      if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);  // fetch after load: hover starts at once
+    }
     else if (!reduce && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? play() : stop(); }); }, { threshold: 0.6 }).observe(v);
     }
